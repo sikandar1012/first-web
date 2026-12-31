@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MS Hearts</title>
+<title>Happy New Year 2027 ❤️ | MY LOVE</title>
 
 <style>
 * {
@@ -14,273 +14,697 @@
 }
 
 body {
-    height: 100vh;
-    overflow: hidden;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-
-    background: linear-gradient(
-        180deg,
-        #168de0 0%,
-        #58b9f5 40%,
-        #a4dcff 75%,
-        #ffe0a3 100%
-    );
+    font-family: 'Georgia', serif;
+    background: #08080c;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/* Sunrise glow */
-.sunrise {
-    position: fixed;
-    width: 100%;
-    height: 85%;
-    bottom: -45%;
-    left: 0;
-
-    background: radial-gradient(
-        ellipse at center,
-        rgba(255,255,210,0.95) 0%,
-        rgba(255,218,130,0.65) 20%,
-        rgba(255,190,100,0.25) 45%,
-        transparent 70%
-    );
-
-    filter: blur(12px);
-    animation: sunriseGlow 6s ease-in-out infinite alternate;
-    z-index: 0;
+:root {
+    --gold: #e9c46a;
+    --pink: #f6b6cf;
+    --dark: #08080c;
 }
 
-/* Sun rays */
-.rays {
+.stars {
     position: fixed;
-    width: 160%;
-    height: 160%;
-    left: -30%;
-    bottom: -120%;
-
-    background: repeating-conic-gradient(
-        from -90deg at 50% 50%,
-        rgba(255,255,210,0.22) 0deg 3deg,
-        transparent 3deg 13deg
-    );
-
-    mask-image: radial-gradient(
-        ellipse at center,
-        black 0%,
-        transparent 68%
-    );
-
-    animation: rayGlow 12s ease-in-out infinite alternate;
+    inset: 0;
     pointer-events: none;
-    z-index: 1;
+    z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, white 100%, transparent),
+      radial-gradient(2px 2px at 70% 20%, #e9c46a 100%, transparent),
+      radial-gradient(1px 1px at 40% 80%, white 100%, transparent),
+      radial-gradient(2px 2px at 85% 65%, #f6b6cf 100%, transparent),
+      radial-gradient(1px 1px at 10% 70%, white 100%, transparent);
+    background-size: 250px 250px;
+    animation: twinkle 5s infinite alternate;
 }
 
-@keyframes sunriseGlow {
-    from { opacity: 0.65; transform: scale(0.95); }
-    to { opacity: 1; transform: scale(1.12); }
+@keyframes twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
 }
 
-@keyframes rayGlow {
-    from { transform: rotate(-5deg); opacity: 0.4; }
-    to { transform: rotate(5deg); opacity: 0.85; }
-}
-
-/* Center text */
-.content {
-    text-align: center;
-    z-index: 10;
+.page {
     position: relative;
-    padding: 20px;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px 10px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+section {
+    width: min(650px, 92%);
+    margin: auto;
+    text-align: center;
+    padding: 30px 15px;
 }
 
 h1 {
-    color: white;
-    font-size: clamp(45px, 8vw, 75px);
-    text-shadow:
-        0 0 10px #fff,
-        0 0 25px #ffcccc,
-        0 0 45px #ff3155;
+    font-size: clamp(38px, 8vw, 65px);
+    color: var(--gold);
+    margin: 15px 0;
+    text-shadow: 0 0 25px #c18c3d66;
 }
 
-p {
-    color: white;
-    font-size: 18px;
-    margin-top: 12px;
-    letter-spacing: 2px;
-    text-shadow: 0 2px 8px rgba(20,80,140,0.5);
+h2 {
+    font-size: clamp(25px, 5vw, 35px);
+    color: var(--pink);
+    margin-bottom: 20px;
 }
 
-/* Floating hearts */
+.subtitle {
+    color: #c7b9c8;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
 .heart {
-    position: fixed;
-    width: 22px;
-    height: 22px;
-    background: #ff001e;
-    transform: rotate(-45deg);
-
-    animation: float 12s ease-in-out infinite alternate;
-
-    filter:
-        drop-shadow(0 0 5px #ff001e)
-        drop-shadow(0 0 12px #ff385b)
-        drop-shadow(0 0 22px rgba(255,0,30,0.9))
-        drop-shadow(8px 10px 12px rgba(90,0,20,0.35));
-
-    z-index: 3;
+    font-size: 55px;
+    animation: heartbeat 1.5s infinite;
+    display: inline-block;
 }
 
-.heart::before,
-.heart::after {
-    content: "";
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    background: inherit;
-    border-radius: 50%;
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
 }
 
-.heart::before {
-    top: -11px;
-    left: 0;
+.gold-line {
+    width: 90px;
+    height: 2px;
+    background: var(--gold);
+    margin: 25px auto;
 }
 
-.heart::after {
-    left: 11px;
-    top: 0;
+.card {
+    background: linear-gradient(145deg, #19151d, #100e13);
+    border: 1px solid #8b6b3e;
+    border-radius: 20px;
+    padding: 30px 20px;
+    margin: 25px 0;
+    box-shadow: 0 10px 45px #0008;
 }
 
-.heart span {
-    position: absolute;
-    z-index: 3;
-    transform: rotate(45deg);
-    color: white;
-    font-size: 8px;
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
     font-weight: bold;
-    top: 5px;
-    left: 5px;
+    padding: 13px 30px;
+    border-radius: 30px;
+    transition: .25s;
 }
 
-/* Smooth floating movement */
-@keyframes float {
-    0% {
-        transform: translate(0, 0) rotate(-45deg);
-    }
-
-    25% {
-        transform: translate(130px, -100px) rotate(-35deg);
-    }
-
-    50% {
-        transform: translate(-100px, -200px) rotate(-55deg);
-    }
-
-    75% {
-        transform: translate(150px, 80px) rotate(-35deg);
-    }
-
-    100% {
-        transform: translate(-120px, 180px) rotate(-45deg);
-    }
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
 }
 
-/* Soft light particles */
-.sparkle {
+.yes {
+    background: linear-gradient(135deg, #e9c46a, #bd8737);
+    color: #170e08;
+    box-shadow: 0 0 18px #e9c46a44;
+}
+
+.yes:hover {
+    transform: scale(1.08);
+}
+
+.no {
+    background: #403641;
+    color: white;
+    position: absolute;
+    left: 65%;
+    top: 20px;
+    white-space: nowrap;
+}
+
+.play-area {
+    position: relative;
+    width: 100%;
+    height: 105px;
+    margin-top: 20px;
+}
+
+.progress {
+    height: 6px;
+    background: #302832;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #bd8737, #f6b6cf);
+    transition: width .5s;
+}
+
+.question-number {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.question {
+    font-size: clamp(19px, 4vw, 25px);
+    line-height: 1.6;
+    color: #fff0e5;
+    min-height: 100px;
+    display: grid;
+    place-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.final-message {
+    color: #e9dce9;
+    line-height: 2;
+    font-size: 17px;
+    margin: 20px auto;
+}
+
+.signature {
+    color: var(--gold);
+    font-size: 25px;
+    margin-top: 30px;
+    font-style: italic;
+}
+
+#fireworks {
     position: fixed;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #fff9d9;
-    box-shadow: 0 0 10px white, 0 0 20px #fff2a8;
-    animation: sparkle 4s ease-in-out infinite alternate;
-    z-index: 2;
+    inset: 0;
     pointer-events: none;
+    z-index: 10;
 }
 
-@keyframes sparkle {
-    from {
-        opacity: 0.15;
-        transform: scale(0.6);
-    }
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 2;
+    animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
     to {
-        opacity: 1;
-        transform: scale(1.5);
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
     }
 }
 
+footer {
+    text-align: center;
+    color: #897b8a;
+    padding: 25px;
+    font-size: 12px;
+}
 </style>
 </head>
 
 <body>
 
-<div class="sunrise"></div>
-<div class="rays"></div>
+<div class="stars"></div>
+<canvas id="fireworks"></canvas>
 
-<div class="content">
-    <h1>♥ MS ♥</h1>
-    <p>Little hearts, endless sweetness</p>
+<div class="page">
+
+<header>
+    ✦ A LITTLE SURPRISE FOR SOMEONE SPECIAL ✦
+</header>
+
+<!-- OPENING SCREEN -->
+
+<section id="welcome">
+
+    <div class="heart">❤️</div>
+
+    <h1>Happy New Year</h1>
+    <h1>2027 ✨</h1>
+
+    <div class="gold-line"></div>
+
+    <h2>To MY LOVE</h2>
+
+    <p class="subtitle">
+        Another year, another chapter, and another opportunity
+        to create beautiful memories together.
+        <br><br>
+        I've prepared something special for you.
+        Are you ready?
+    </p>
+
+    <div style="margin-top:35px">
+        <button class="yes" onclick="startQuiz()">
+            Open Your Surprise ❤️
+        </button>
+    </div>
+
+</section>
+
+
+<!-- QUIZ SCREEN -->
+
+<section id="quiz" class="hidden">
+
+    <div class="heart">💗</div>
+
+    <h2>A Little Test of Love!</h2>
+
+    <p class="subtitle">
+        I have 10 very important questions for you.
+        Choose your answers wisely! 😉
+    </p>
+
+    <div class="card">
+
+        <div class="question-number" id="questionNumber">
+            QUESTION 1 OF 10
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question" id="questionText"></div>
+
+        <div class="play-area" id="playArea">
+
+            <button class="yes" onclick="answerYes()">
+                YES ❤️
+            </button>
+
+            <button class="no" id="noButton" type="button">
+                NO 🙈
+            </button>
+
+        </div>
+
+        <p style="color:#ad9bad;font-size:12px">
+            Hmm... that NO button seems a little shy! 😂
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CELEBRATION -->
+
+<section id="celebration" class="hidden">
+
+    <div class="heart">❤️</div>
+
+    <h1>YOU DID IT!</h1>
+
+    <h2>Welcome to 2027 🎆</h2>
+
+    <div class="gold-line"></div>
+
+    <p class="subtitle">
+        10 Questions. 10 YES Answers.
+        <br>
+        And one beautiful journey ahead!
+    </p>
+
+    <div class="card">
+
+        <h2>My Wishes For Us ✨</h2>
+
+        <p class="final-message">
+
+            2027 is just another year on the calendar,
+            but having you in my life makes every year
+            feel extraordinary.
+
+            <br><br>
+
+            May this year bring you endless happiness,
+            beautiful smiles, good health, success and
+            countless reasons to celebrate.
+
+            <br><br>
+
+            May we continue making unforgettable memories,
+            supporting each other through every challenge,
+            laughing at silly jokes and finding happiness
+            in even the smallest moments.
+
+            <br><br>
+
+            I wish for a long and beautiful journey ahead.
+            May every new year bring us more happiness,
+            more adventures and more beautiful chapters
+            to cherish.
+
+            <br><br>
+
+            Here's to 2027 and all the wonderful years
+            waiting for us!
+
+        </p>
+
+        <div class="gold-line"></div>
+
+        <h1 style="font-size:35px">
+            Forever & Beyond ❤️
+        </h1>
+
+        <p class="signature">
+            With love,<br>
+            Sikandar
+        </p>
+
+    </div>
+
+    <h2>🎆 HAPPY NEW YEAR 2027 🎆</h2>
+
+    <p class="subtitle">
+        You deserve all the happiness in the world. ❤️
+    </p>
+
+</section>
+
+<footer>
+    Made with love • A Special New Year Surprise • 2027
+</footer>
+
 </div>
 
+
 <script>
-const colors = [
-    "#ff001e",
-    "#ff1744",
-    "#e60026",
-    "#ff304f",
-    "#d90025"
+
+// TEN ROMANTIC QUESTIONS
+
+const questions = [
+
+    "Will you promise to keep that beautiful smile throughout 2027? ❤️",
+
+    "Can I officially claim the title of your favourite person this year? 😜",
+
+    "Will you tolerate my silly jokes, even when they're not funny? 😂",
+
+    "Can we create thousands of beautiful memories together? ✨",
+
+    "Will you stay my partner in all our crazy adventures? 🥰",
+
+    "Promise that we'll always support each other through life's ups and downs? 💗",
+
+    "Can I annoy you with my messages and still get your sweetest replies? 🙈",
+
+    "Will you make room for me in all your future happiness and celebrations? 💕",
+
+    "Can we make 2027 a chapter we'll remember forever? 🌹",
+
+    "One last question... Will you let me make many more New Years special with you? ❤️"
+
 ];
 
-// Floating hearts
-for (let i = 0; i < 40; i++) {
+let currentQuestion = 0;
+
+
+// START QUIZ
+
+function startQuiz() {
+
+    document.getElementById("welcome").classList.add("hidden");
+
+    document.getElementById("quiz").classList.remove("hidden");
+
+    currentQuestion = 0;
+
+    showQuestion();
+
+}
+
+
+// DISPLAY QUESTION
+
+function showQuestion() {
+
+    document.getElementById("questionText").textContent =
+        questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        "QUESTION " + (currentQuestion + 1) + " OF 10";
+
+    document.getElementById("progressFill").style.width =
+        (currentQuestion / questions.length * 100) + "%";
+
+    resetNoButton();
+
+}
+
+
+// YES BUTTON
+
+function answerYes() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        document.getElementById("quiz").classList.add("hidden");
+
+        document.getElementById("celebration").classList.remove("hidden");
+
+        document.getElementById("progressFill").style.width = "100%";
+
+        startFireworks();
+
+    }
+
+}
+
+
+// NO BUTTON ESCAPE FEATURE
+
+const noButton = document.getElementById("noButton");
+
+const playArea = document.getElementById("playArea");
+
+
+function moveNoButton() {
+
+    const areaWidth = playArea.clientWidth;
+    const areaHeight = playArea.clientHeight;
+
+    const buttonWidth = noButton.offsetWidth;
+    const buttonHeight = noButton.offsetHeight;
+
+    const maxX = Math.max(0, areaWidth - buttonWidth);
+    const maxY = Math.max(0, areaHeight - buttonHeight);
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+
+}
+
+
+// Escape whenever someone approaches
+
+noButton.addEventListener("pointerenter", moveNoButton);
+
+noButton.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNoButton();
+}, {passive:false});
+
+noButton.addEventListener("click", function(e) {
+    e.preventDefault();
+    moveNoButton();
+});
+
+noButton.addEventListener("focus", moveNoButton);
+
+
+// RESET BUTTON POSITION
+
+function resetNoButton() {
+
+    noButton.style.left = "65%";
+    noButton.style.top = "20px";
+
+}
+
+
+// FLOATING HEARTS
+
+const heartSymbols = ["❤️", "💕", "💗", "✨", "💖", "🌹"];
+
+function createHeart() {
 
     const heart = document.createElement("div");
-    heart.className = "heart";
 
-    const label = document.createElement("span");
-    label.textContent = "MS";
-    heart.appendChild(label);
+    heart.className = "floating-heart";
+
+    heart.textContent =
+        heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
 
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.top = Math.random() * 100 + "vh";
 
-    const size = 12 + Math.random() * 22;
+    heart.style.fontSize =
+        (Math.random() * 15 + 15) + "px";
 
-    heart.style.width = size + "px";
-    heart.style.height = size + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+
+}
+
+setInterval(createHeart, 1000);
+
+
+// FIREWORKS CELEBRATION
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let fireworksActive = false;
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+
+
+function createFirework() {
+
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.65;
+
+    const colors = [
+        "#e9c46a",
+        "#f6b6cf",
+        "#ffffff",
+        "#ffdd88",
+        "#d7a6ff"
+    ];
 
     const color = colors[
         Math.floor(Math.random() * colors.length)
     ];
 
-    heart.style.background = color;
+    for (let i = 0; i < 65; i++) {
 
-    heart.style.animationDuration =
-        (10 + Math.random() * 9) + "s";
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1;
 
-    heart.style.animationDelay =
-        (-Math.random() * 15) + "s";
+        particles.push({
 
-    document.body.appendChild(heart);
+            x: x,
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            life: 100,
+            color: color
+
+        });
+
+    }
+
 }
 
-// Floating sunlight particles
-for (let i = 0; i < 35; i++) {
 
-    const sparkle = document.createElement("div");
-    sparkle.className = "sparkle";
+function animateFireworks() {
 
-    sparkle.style.left = Math.random() * 100 + "vw";
-    sparkle.style.top = Math.random() * 100 + "vh";
+    if (!fireworksActive) return;
 
-    sparkle.style.animationDuration =
-        (2 + Math.random() * 4) + "s";
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    sparkle.style.animationDelay =
-        (-Math.random() * 5) + "s";
+    particles.forEach((p, index) => {
 
-    document.body.appendChild(sparkle);
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vy += 0.035;
+
+        p.life--;
+
+        ctx.globalAlpha = p.life / 100;
+
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+
+        ctx.fill();
+
+        if (p.life <= 0) {
+
+            particles.splice(index, 1);
+
+        }
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animateFireworks);
+
 }
+
+
+function startFireworks() {
+
+    fireworksActive = true;
+
+    animateFireworks();
+
+    const interval = setInterval(() => {
+
+        if (!fireworksActive) {
+
+            clearInterval(interval);
+            return;
+
+        }
+
+        createFirework();
+
+    }, 650);
+
+    // Continue the celebration for about one minute.
+    setTimeout(() => {
+
+        fireworksActive = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    }, 60000);
+
+}
+
 </script>
 
 </body>
